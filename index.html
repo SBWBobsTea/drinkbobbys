@@ -136,15 +136,64 @@
     .social a { color: inherit; text-decoration: none; }
     .social a:hover { text-decoration: underline; }
 
-    /* ---------- Phones ---------- */
+    .btn-arrow { display: none; }
+
+    /* ---------- Phones (matches Figma "Landing Page_Mobile") ---------- */
     @media (max-width: 700px) {
-      .logo { width: 84px; }
-      .content { padding-bottom: 60px; }
-      h1 { -webkit-text-stroke-width: 6px; }
-      .subheading { margin-top: -8px; }
-      .signup input { font-size: 14px; padding: 0 14px; }
-      .signup button { font-size: 16px; padding: 0 16px; }
-      footer { flex-direction: column-reverse; gap: 12px; padding: 0 24px 20px; text-align: center; }
+      /* focus the video on the ICE freezer, as cropped in Figma */
+      .hero-video { object-position: 20% 50%; }
+
+      /* soft white fade behind the logo */
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 241px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0.5), rgba(255,255,255,0));
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      nav { padding: 10px 20px; }
+      .logo { width: 39px; }
+
+      .content {
+        flex: 1;
+        justify-content: flex-start;
+        padding: 74px 20px 40px;
+      }
+      h1 {
+        font-size: 40px;
+        letter-spacing: 0.02em;
+        -webkit-text-stroke-width: 4px;   /* 2px outside outline */
+      }
+      .subheading {
+        font-size: 20px;
+        letter-spacing: 0.1em;
+        margin-top: -16px;
+      }
+
+      .signup { max-width: none; }
+      .signup input {
+        height: 46px;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+      }
+      .signup button {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        flex-shrink: 0;
+      }
+      .btn-text { display: none; }
+      .btn-arrow { display: inline; }
+
+      footer {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 0 20px 20px;
+      }
     }
   </style>
 </head>
@@ -166,7 +215,7 @@
       <!-- TEMPORARY: not connected yet. Will be wired to Klaviyo. -->
       <form class="signup" id="signup">
         <input type="email" name="email" required placeholder="Curious? Line up for the queue" aria-label="Email address">
-        <button type="submit">Submit</button>
+        <button type="submit" aria-label="Submit"><span class="btn-text">Submit</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
       </form>
       <p class="signup-note" id="signup-note" hidden>
         The queue opens soon. Follow <a href="https://www.instagram.com/drinkbobbys" target="_blank" rel="noopener">@drinkbobbys</a> for updates.
