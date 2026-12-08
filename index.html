@@ -276,8 +276,8 @@
     // 1. Paste your Klaviyo PUBLIC API key (Site ID, 6 characters) below.
     // 2. Paste the List ID of the list sign-ups should join.
     // Never put your PRIVATE API key here.
-    var KLAVIYO_PUBLIC_KEY = 'PASTE_PUBLIC_KEY_HERE';
-    var KLAVIYO_LIST_ID    = 'PASTE_LIST_ID_HERE';
+    var KLAVIYO_PUBLIC_KEY = 'UhgDnk';
+    var KLAVIYO_LIST_ID    = 'RbHUpf';
 
     (function () {
       var form   = document.getElementById('signup');
@@ -296,7 +296,7 @@
           input.focus();
           return;
         }
-        if (KLAVIYO_PUBLIC_KEY.indexOf('UhgDnk') === 0 || KLAVIYO_LIST_ID.indexOf('RbHUpf') === 0) {
+        if (KLAVIYO_PUBLIC_KEY.indexOf('PASTE') === 0 || KLAVIYO_LIST_ID.indexOf('PASTE') === 0) {
           say('The queue opens soon.' + IG);   // not connected yet
           return;
         }
