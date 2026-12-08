@@ -249,14 +249,12 @@
       <h1>COMING SOON</h1>
       <p class="subheading">LCBO MARCH 2027</p>
 
-      <!-- TEMPORARY: not connected yet. Will be wired to Klaviyo. -->
-      <form class="signup" id="signup">
+      <!-- Sign-ups go to Klaviyo (settings are at the top of the script near the bottom of this file) -->
+      <form class="signup" id="signup" novalidate>
         <input type="email" name="email" required placeholder="Curious? Line up for the queue" aria-label="Email address">
         <button type="submit" aria-label="Submit"><span class="btn-text">Submit</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
       </form>
-      <p class="signup-note" id="signup-note" hidden>
-        The queue opens soon. Follow <a href="https://www.instagram.com/drinkbobbys" target="_blank" rel="noopener">@drinkbobbys</a> for updates.
-      </p>
+      <p class="signup-note" id="signup-note" role="status" aria-live="polite" hidden></p>
     </section>
 
     <footer>
@@ -274,11 +272,65 @@
   </main>
 
   <script>
-    // TEMPORARY until Klaviyo is connected: no emails are collected yet.
-    document.getElementById('signup').addEventListener('submit', function (e) {
-      e.preventDefault();
-      document.getElementById('signup-note').hidden = false;
-    });
+    // ---------- Klaviyo email sign-up ----------
+    // 1. Paste your Klaviyo PUBLIC API key (Site ID, 6 characters) below.
+    // 2. Paste the List ID of the list sign-ups should join.
+    // Never put your PRIVATE API key here.
+    var KLAVIYO_PUBLIC_KEY = 'PASTE_PUBLIC_KEY_HERE';
+    var KLAVIYO_LIST_ID    = 'PASTE_LIST_ID_HERE';
+
+    (function () {
+      var form   = document.getElementById('signup');
+      var input  = form.querySelector('input[type=email]');
+      var button = form.querySelector('button');
+      var note   = document.getElementById('signup-note');
+      var IG = ' Follow <a href="https://www.instagram.com/drinkbobbys" target="_blank" rel="noopener">@drinkbobbys</a> for updates.';
+
+      function say(html) { note.innerHTML = html; note.hidden = false; }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          say('Please enter a valid email address.');
+          input.focus();
+          return;
+        }
+        if (KLAVIYO_PUBLIC_KEY.indexOf('PASTE') === 0 || KLAVIYO_LIST_ID.indexOf('PASTE') === 0) {
+          say('The queue opens soon.' + IG);   // not connected yet
+          return;
+        }
+
+        button.disabled = true;
+        fetch('https://a.klaviyo.com/client/subscriptions?company_id=' + encodeURIComponent(KLAVIYO_PUBLIC_KEY), {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/vnd.api+json',
+            'accept': 'application/vnd.api+json',
+            'revision': '2026-10-15'
+          },
+          body: JSON.stringify({
+            data: {
+              type: 'subscription',
+              attributes: {
+                custom_source: 'drinkbobbys.com Coming Soon page',
+                profile: { data: { type: 'profile', attributes: { email: email } } }
+              },
+              relationships: { list: { data: { type: 'list', id: KLAVIYO_LIST_ID } } }
+            }
+          })
+        }).then(function (res) {
+          if (res.ok) {
+            form.reset();
+            say("You're in the queue! Keep an eye on your inbox." );
+          } else {
+            say('Something went wrong. Please try again in a moment.');
+          }
+        }).catch(function () {
+          say('Something went wrong. Please check your connection and try again.');
+        }).then(function () { button.disabled = false; });
+      });
+    })();
 
     // ---------- Background sound ----------
     // Sound is ON by default, but browsers only allow it to start after the
